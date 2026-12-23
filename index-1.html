@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITALO STORE | Online Marketplace</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f5f7;
+  color: #222;
+}
+
+header {
+  background: #f68b1e;
+  color: white;
+  padding: 16px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.cart {
+  background: white;
+  color: #e87912;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.search {
+  display: flex;
+  margin-top: 17px;
+  gap: 7px;
+}
+
+.search input {
+  flex: 1;
+  padding: 13px;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+  min-width: 0;
+}
+
+.search button {
+  padding: 12px;
+  border: none;
+  background: #282828;
+  color: white;
+  border-radius: 5px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  padding: 13px;
+  background: white;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+nav a {
+  color: #333;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hero {
+  margin: 15px;
+  padding: 28px 20px;
+  background: linear-gradient(120deg,#242424,#484848);
+  color: white;
+  border-radius: 10px;
+}
+
+.hero h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  line-height: 1.5;
+  color: #eee;
+}
+
+.hero button {
+  background: #f68b1e;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.section {
+  padding: 15px;
+}
+
+.section h2 {
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+}
+
+.category {
+  background: white;
+  padding: 17px 5px;
+  text-align: center;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.category span {
+  display: block;
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.product {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  padding-bottom: 12px;
+}
+
+.product img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.product h3 {
+  font-size: 13px;
+  padding: 9px 9px 5px;
+}
+
+.price {
+  color: #e87912;
+  font-weight: bold;
+  padding: 0 9px;
+}
+
+.product button {
+  margin: 10px 9px 0;
+  padding: 10px;
+  width: calc(100% - 18px);
+  background: #f68b1e;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 25px;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.empty {
+  grid-column: 1/-1;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+}
+
+@media(min-width:700px) {
+  .products { grid-template-columns: repeat(4,1fr); }
+  .categories { grid-template-columns: repeat(6,1fr); }
+  header, nav, .hero, .section, footer {
+    padding-left: 8%;
+    padding-right: 8%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">ITALO STORE</div>
+    <div class="cart">🛒 Cart: <span id="count">0</span></div>
+  </div>
+
+  <div class="search">
+    <input id="search" placeholder="Search products...">
+    <button onclick="searchProducts()">Search</button>
+  </div>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#categories">Categories</a>
+  <a href="#products">Products</a>
+  <a href="#sell">Become a Seller</a>
+</nav>
+
+<section class="hero">
+  <h1>Welcome to ITALO STORE</h1>
+  <p>Discover amazing products from different sellers. Shop smarter, shop better!</p>
+  <button onclick="document.getElementById('products').scrollIntoView()">Shop Now →</button>
+</section>
+
+<section class="section" id="categories">
+  <h2>Shop by Category</h2>
+
+  <div class="categories">
+    <div class="category"><span>📱</span>Phones</div>
+    <div class="category"><span>💻</span>Computers</div>
+    <div class="category"><span>👕</span>Fashion</div>
+    <div class="category"><span>👟</span>Shoes</div>
+    <div class="category"><span>🏠</span>Home</div>
+    <div class="category"><span>🎮</span>Gaming</div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <h2>Featured Products</h2>
+
+  <div class="products" id="productList">
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Smartphone">
+      <h3>Premium Smartphone</h3>
+      <p class="price">₦250,000</p>
+      <button onclick="addCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Shoes">
+      <h3>Designer Sneakers</h3>
+      <p class="price">₦35,000</p>
+      <button onclick="addCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500" alt="Laptop">
+      <h3>Modern Laptop</h3>
+      <p class="price">₦450,000</p>
+      <button onclick="addCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch">
+      <h3>Luxury Wristwatch</h3>
+      <p class="price">₦45,000</p>
+      <button onclick="addCart()">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="sell">
+  <div class="hero">
+    <h2>Become a Seller</h2>
+    <p>Want to sell your products on ITALO STORE? Our marketplace is being built for sellers like you.</p>
+    <button onclick="alert('Seller registration is coming soon!')">Start Selling</button>
+  </div>
+</section>
+
+<footer>
+  <h2>ITALO STORE</h2>
+  Your Marketplace. Your Choice.
+  <p>© 2026 ITALO STORE. All rights reserved.</p>
+</footer>
+
+<script>
+let cartCount = 0;
+
+function addCart() {
+  cartCount++;
+  document.getElementById("count").textContent = cartCount;
+}
+
+function searchProducts() {
+  const query = document.getElementById("search").value.toLowerCase();
+  const products = document.querySelectorAll(".product");
+  let found = 0;
+
+  products.forEach(product => {
+    const match = product.textContent.toLowerCase().includes(query);
+    product.style.display = match ? "block" : "none";
+    if (match) found++;
+  });
+
+  if (found === 0) {
+    alert("No matching products found.");
+  }
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+  "https://cvzpcejmcqbkcfxjddwf.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_64oeFlI5VInIqsCPGpTjdA_oN_-E-R5";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("ITALO STORE connected to Supabase!");
+</script>
+
+</body>
+</html>
